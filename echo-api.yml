@@ -1,0 +1,138 @@
+openapi: 3.1.0
+info:
+  title: Echo API
+  version: "0.1.3"
+  description: Simple echo API for testing HTTP requests
+
+servers:
+  - url: https://postman-echo.com
+
+paths:
+  /get:
+    get:
+      operationId: echoGet
+      summary: Echo GET request
+      description: Returns details of the GET request (no body)
+      parameters:
+        - name: query
+          in: query
+          schema:
+            type: string
+          description: Optional query string
+      responses:
+        "200":
+          description: Raw echoed request and response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /post:
+    post:
+      operationId: echoPost
+      summary: Echo POST request
+      description: Echoes back any request body and headers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+              additionalProperties: true
+              example:
+                user: echo
+                status: test
+          text/plain:
+            schema:
+              type: string
+              example: "plain text body"
+      responses:
+        "200":
+          description: Raw echoed request and response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /put:
+    put:
+      operationId: echoPut
+      summary: Echo PUT request
+      description: Echoes back any request body and headers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+              additionalProperties: true
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: Raw echoed request and response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /patch:
+    patch:
+      operationId: echoPatch
+      summary: Echo PATCH request
+      description: Echoes back any request body and headers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+              additionalProperties: true
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: Raw echoed request and response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
+
+  /delete:
+    delete:
+      operationId: echoDelete
+      summary: Echo DELETE request
+      description: Returns details of the DELETE request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {}
+              additionalProperties: true
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: Raw echoed request and response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+                additionalProperties: true
